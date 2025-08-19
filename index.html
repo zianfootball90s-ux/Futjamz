@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#000000">
+    <title>Live Scores App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Image -->
+        <div class="background-image" id="backgroundImage"></div>
+        
+        <!-- Gameplay Video -->
+        <video class="gameplay-video" id="gameplayVideo" loop muted></video>
+        
+        <!-- Content Container -->
+        <div class="content-container">
+            <!-- Red Header Bar -->
+            <div class="header-bar">
+                LIVE SCORES + GAMEPLAY
+            </div>
+            
+            <!-- Main Content -->
+            <div class="main-content">
+                <div class="league-name" id="leagueName">PREMIER LEAGUE</div>
+                
+                <div class="teams-container">
+                    <div class="team">
+                        <div class="team-logo" id="team1Logo"></div>
+                        <div class="team-name" id="team1Name">PAKISTAN</div>
+                    </div>
+                    
+                    <div class="score-display" id="scoreText">8 - 7</div>
+                    
+                    <div class="team">
+                        <div class="team-logo" id="team2Logo"></div>
+                        <div class="team-name" id="team2Name">MANCHESTER UNITED</div>
+                    </div>
+                </div>
+                
+                <div class="time-display" id="timerText">00:00</div>
+            </div>
+        </div>
+        
+        <!-- Settings Panel -->
+        <div class="settings-panel" id="settingsPanel">
+            <div class="settings-header">
+                <h2>Settings</h2>
+                <button class="close-btn" id="closeSettings"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="settings-content">
+                <div class="setting-group">
+                    <h3>Display Mode</h3>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <button id="toggleLandscape">Toggle Landscape Fullscreen</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <h3>Background</h3>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="bgImageUpload">Change Background</label>
+                            <input type="file" id="bgImageUpload" accept="image/*">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <h3>Gameplay Video</h3>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="gameplayUpload">Upload Gameplay Video</label>
+                            <input type="file" id="gameplayUpload" accept="video/*">
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <button id="toggleGameplay">Toggle Gameplay Video</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <h3>Teams</h3>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="team1NameInput">Home Team Name</label>
+                            <input type="text" id="team1NameInput" placeholder="Current: PAKISTAN">
+                        </div>
+                        <div class="input-group">
+                            <label for="team2NameInput">Away Team Name</label>
+                            <input type="text" id="team2NameInput" placeholder="Current: MANCHESTER UNITED">
+                        </div>
+                    </div>
+                    
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="team1LogoUpload">Home Team Logo</label>
+                            <input type="file" id="team1LogoUpload" accept="image/*">
+                        </div>
+                        <div class="input-group">
+                            <label for="team2LogoUpload">Away Team Logo</label>
+                            <input type="file" id="team2LogoUpload" accept="image/*">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <h3>Match Info</h3>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="leagueNameInput">League Name</label>
+                            <input type="text" id="leagueNameInput" placeholder="Current: PREMIER LEAGUE">
+                        </div>
+                        <div class="input-group">
+                            <label for="scoreInput">Score</label>
+                            <input type="text" id="scoreInput" placeholder="Current: 8-7">
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="timerInput">Timer (mm:ss)</label>
+                            <input type="text" id="timerInput" placeholder="Current: 00:00">
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="updateBtn">UPDATE CHANGES</button>
+            </div>
+        </div>
+        
+        <!-- Settings Button -->
+        <div class="settings-btn" id="settingsBtn">
+            <i class="fas fa-cog"></i>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
