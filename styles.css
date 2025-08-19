@@ -1,0 +1,371 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: fixed;
+    background-color: #000;
+    color: white;
+}
+
+body {
+    touch-action: manipulation;
+    overscroll-behavior-y: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.app-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+.background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+    background-color: #333;
+}
+
+.gameplay-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    display: none;
+}
+
+.content-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 95vw;
+    height: 95vh;
+    border: 3px solid white;
+    z-index: 2;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+}
+
+.header-bar {
+    background-color: #ff0000;
+    color: white;
+    padding: 1.5vh 0;
+    text-align: center;
+    font-weight: bold;
+    font-size: 3vh;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    flex-shrink: 0;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1vh;
+    overflow: hidden;
+}
+
+.league-name {
+    font-size: 3vh;
+    font-weight: bold;
+    margin-bottom: 2vh;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    text-align: center;
+}
+
+.score-display {
+    font-size: 10vh;
+    font-weight: bold;
+    margin: 2vh 0;
+    cursor: pointer;
+    position: relative;
+    padding: 0 4vh;
+    text-shadow: 0 0 15px rgba(255,255,255,0.5);
+    text-align: center;
+}
+
+.score-display::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 15%;
+    bottom: 15%;
+    width: 3px;
+    background-color: rgba(255,255,255,0.7);
+    transform: translateX(-50%);
+}
+
+.teams-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 2vh 0;
+    padding: 0 2vw;
+    gap: 5vw;
+}
+
+.team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 30%;
+}
+
+.team-logo {
+    width: 15vh;
+    height: 15vh;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-bottom: 1vh;
+}
+
+.team-name {
+    font-size: 2.5vh;
+    text-align: center;
+    font-weight: bold;
+    padding: 0.5vh 1vh;
+    width: 100%;
+}
+
+.time-display {
+    font-size: 4vh;
+    margin-top: 2vh;
+    padding: 1vh 3vh;
+    background-color: rgba(0,0,0,0.7);
+    border-radius: 5px;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.time-display.half-time {
+    background-color: #ff0000;
+    font-weight: bold;
+}
+
+/* Settings Panel */
+.settings-panel {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.95);
+    z-index: 100;
+    transition: right 0.3s ease;
+    padding: 2vh;
+    overflow-y: auto;
+}
+
+.settings-panel.active {
+    right: 0;
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2vh;
+    padding-bottom: 1.5vh;
+    border-bottom: 2px solid #444;
+    position: sticky;
+    top: 0;
+    background-color: rgba(0, 0, 0, 0.95);
+    z-index: 1;
+}
+
+.settings-header h2 {
+    color: #ff0000;
+    font-size: 3vh;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 3vh;
+    cursor: pointer;
+}
+
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2vh;
+    padding-bottom: 2vh;
+}
+
+.setting-group {
+    margin-bottom: 2vh;
+}
+
+.setting-group h3 {
+    color: #ff0000;
+    margin-bottom: 1.5vh;
+    font-size: 2.5vh;
+    border-left: 4px solid #ff0000;
+    padding-left: 1vh;
+}
+
+.input-row {
+    display: flex;
+    gap: 1.5vh;
+    margin-bottom: 1.5vh;
+}
+
+.input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8vh;
+}
+
+label {
+    font-size: 1.8vh;
+    color: #ccc;
+}
+
+input, button {
+    padding: 1.2vh;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.8vh;
+    background-color: #222;
+    color: white;
+}
+
+button {
+    background-color: #ff0000;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#updateBtn {
+    width: 100%;
+    padding: 1.5vh;
+    font-size: 2.2vh;
+    margin-top: 2vh;
+}
+
+.settings-btn {
+    position: fixed;
+    bottom: 3vh;
+    right: 3vh;
+    background-color: #ff0000;
+    color: white;
+    width: 6vh;
+    height: 6vh;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 50;
+    font-size: 3vh;
+}
+
+.toast {
+    position: fixed;
+    bottom: 3vh;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ff0000;
+    color: white;
+    padding: 1.5vh 3vh;
+    border-radius: 5px;
+    z-index: 1000;
+    animation: fadeInOut 3s;
+    font-weight: bold;
+    text-align: center;
+    max-width: 80%;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; bottom: 0; }
+    10% { opacity: 1; bottom: 3vh; }
+    90% { opacity: 1; bottom: 3vh; }
+    100% { opacity: 0; bottom: 0; }
+}
+
+.gameplay-active .background-image {
+    display: none;
+}
+
+.gameplay-active .gameplay-video {
+    display: block;
+}
+
+/* Landscape Mode Styles */
+@media screen and (orientation: landscape) {
+    .landscape-fullscreen .background-image,
+    .landscape-fullscreen .gameplay-video {
+        width: 100vw;
+        height: 100vh;
+        z-index: 0;
+    }
+    
+    .landscape-fullscreen .content-container {
+        width: 100vw;
+        height: 100vh;
+        border: none;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+    
+    .landscape-fullscreen .header-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 3;
+    }
+    
+    .landscape-fullscreen .main-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        z-index: 3;
+    }
+}
+
+/* Hide browser UI elements */
+@media all and (display-mode: fullscreen) {
+    body {
+        overflow: hidden !important;
+    }
+}
